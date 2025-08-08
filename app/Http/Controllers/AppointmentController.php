@@ -39,7 +39,7 @@ class AppointmentController extends Controller
             'service_id' => 'required|exists:services,id',
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
-            'phone' => 'required|string|max:20',
+            'phone' => 'required|string|max:20|regex:/^[\+]?[0-9\s\-\(\)]+$/',
             'notes' => 'nullable|string',
             'amount' => 'required|numeric',
             'booking_date' => 'required|date',

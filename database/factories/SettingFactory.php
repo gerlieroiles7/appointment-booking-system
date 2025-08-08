@@ -17,11 +17,11 @@ class SettingFactory extends Factory
     public function definition(): array
     {
         return [
-            'bname' => 'Vfix Technology',
-            'email' => 'admin@yourmail.com',
-            'phone' => '+91 8447 525 204',
-            'currency' => 'INR',
-            'meta_title' => 'Vfix Technology - Advance Booking System',
+            'bname' => 'Gerlie',
+            'email' => 'gerlieroiles27@gmail.com',
+            'phone' => '+63 963 945 7866',
+            'currency' => 'PHP',
+            'meta_title' => 'Gerlie - Advance Booking System',
         ];
     }
 }

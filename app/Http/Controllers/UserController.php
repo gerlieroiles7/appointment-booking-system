@@ -54,7 +54,7 @@ class UserController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|unique:users',
-            'phone' => 'required|string|unique:users,phone',
+            'phone' => 'required|string|max:20|unique:users,phone|regex:/^[\+]?[0-9\s\-\(\)]+$/',
             'password' => 'required|string|min:8|confirmed',
             'roles' => 'required|exists:roles,name', // Validate role
             'service' => 'nullable',
@@ -63,6 +63,10 @@ class UserController extends Controller
             'break' => 'nullable',
             'days' => 'nullable',
             'is_employee' => 'nullable',
+        ], [
+            'phone.regex' => 'Please enter a valid phone number (e.g., +1234567890, 123-456-7890, or (123) 456-7890).',
+            'phone.max' => 'Phone number must not exceed 20 characters.',
+            'phone.unique' => 'This phone number is already registered.',
         ]);
 
         $user = User::create([
@@ -153,6 +157,7 @@ class UserController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'sometimes|email|unique:users,email,' . $user->id ,
+            'phone' => 'sometimes|string|max:20|unique:users,phone,' . $user->id . '|regex:/^[\+]?[0-9\s\-\(\)]+$/',
             'social.*' => 'sometimes',
             'password' => 'nullable|string|min:8|confirmed',
             'roles' => 'nullable|array|exists:roles,name', // Validate roles array
@@ -175,6 +180,10 @@ class UserController extends Controller
             'holidays.from_time' => 'nullable',
             'holidays.to_time' => 'nullable',
             'holidays.recurring' => 'nullable',
+        ], [
+            'phone.regex' => 'Please enter a valid phone number (e.g., +1234567890, 123-456-7890, or (123) 456-7890).',
+            'phone.max' => 'Phone number must not exceed 20 characters.',
+            'phone.unique' => 'This phone number is already registered.',
         ]);
 
         // Block logged-in user from changing their own role or status

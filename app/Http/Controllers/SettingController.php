@@ -25,7 +25,7 @@ class SettingController extends Controller
         $data = $request->validate([
             'bname'                 => 'required|string|max:200',
             'email'                 => 'nullable|email|max:200',
-            'phone'                 => 'nullable|string|max:20',
+            'phone'                 => 'nullable|string|max:20|regex:/^[\+]?[0-9\s\-\(\)]+$/',
             'currency'               => 'nullable|string|max:20',
             'whatsapp'              => 'nullable|string|max:20',
             'address'               => 'nullable|string|max:255',

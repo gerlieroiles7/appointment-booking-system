@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "gerlie/appoint-ease",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "AppointEase - Smart Appointment Booking System for professionals and businesses.",
     "keywords": [
         "laravel",
         "framework"

@@ -51,9 +51,13 @@ class RegisterController extends Controller
         return Validator::make($data, [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'phone' => ['required', 'string', 'max:10', 'unique:users'],
+            'phone' => ['required', 'string', 'max:20', 'unique:users', 'regex:/^[\+]?[0-9\s\-\(\)]+$/'],
             // 'status' => ['required', 'boolean'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ], [
+            'phone.regex' => 'Please enter a valid phone number (e.g., +1234567890, 123-456-7890, or (123) 456-7890).',
+            'phone.max' => 'Phone number must not exceed 20 characters.',
+            'phone.unique' => 'This phone number is already registered.',
         ]);
     }
 

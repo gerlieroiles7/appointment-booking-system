@@ -28,6 +28,15 @@ class DashboardController extends Controller
             });
         }
 
+        // Calculate statistics
+        $totalAppointments = $query->count();
+        $confirmedAppointments = $query->where('status', 'Confirmed')->count();
+        $pendingAppointments = $query->whereIn('status', ['Pending payment', 'Processing', 'On Hold'])->count();
+        $todayAppointments = $query->whereDate('booking_date', Carbon::today())->count();
+        $completedAppointments = $query->where('status', 'Completed')->count();
+        $cancelledAppointments = $query->where('status', 'Cancelled')->count();
+        $thisWeekAppointments = $query->whereBetween('booking_date', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()])->count();
+
         // Format the appointments with proper date handling
         $appointments = $query->get()->map(function ($appointment) {
             try {
@@ -78,7 +87,16 @@ class DashboardController extends Controller
             }
         })->filter();
 
-        return view('backend.dashboard.index', compact('appointments'));
+        return view('backend.dashboard.index', compact(
+            'appointments',
+            'totalAppointments',
+            'confirmedAppointments',
+            'pendingAppointments',
+            'todayAppointments',
+            'completedAppointments',
+            'cancelledAppointments',
+            'thisWeekAppointments'
+        ));
     }
 
     // Helper function to get color based on status

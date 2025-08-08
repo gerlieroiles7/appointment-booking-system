@@ -1,6 +1,7 @@
 @extends('adminlte::auth.auth-page', ['auth_type' => 'login'])
 
 @section('adminlte_css_pre')
+    <link rel="stylesheet" href="{{ asset('assets/css/auth-style.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/icheck-bootstrap/icheck-bootstrap.min.css') }}">
 @stop
 
@@ -18,76 +19,85 @@
     @php( $password_reset_url = $password_reset_url ? url($password_reset_url) : '' )
 @endif
 
-@section('auth_header', __('adminlte::adminlte.login_message'))
+@section('auth_header')
+    <div class="text-center">
+        <i class="fas fa-sign-in-alt mb-3" style="font-size: 2rem; color: rgba(255,255,255,0.9);"></i>
+        <h3 class="mb-2">{{ __('adminlte::adminlte.login_message') }}</h3>
+        <p class="mb-0" style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">
+            Welcome back to AppointEase
+        </p>
+    </div>
+@stop
 
 @section('auth_body')
-@if (count($errors) > 0)
-<div class="alert alert-dismissable alert-danger mt-3">
-    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-        <span aria-hidden="true">&times;</span>
-    </button>
-    <strong>Whoops!</strong> There were some problems with your input.<br>
-    <ul>
-        @foreach ($errors->all() as $error)
-            <li>{{ $error }}</li>
-        @endforeach
-    </ul>
-</div>
-@endif
-    <form action="{{ $login_url }}" method="post">
+    @if (count($errors) > 0)
+    <div class="alert alert-dismissable alert-danger mt-3" style="border-radius: 12px; border: none; background: rgba(220, 53, 69, 0.1); color: #dc3545;">
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+        <strong><i class="fas fa-exclamation-triangle me-2"></i>Oops!</strong> There were some problems with your input.<br>
+        <ul class="mb-0 mt-2">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+    @endif
+    
+    <form action="{{ $login_url }}" method="post" id="loginForm">
         @csrf
 
         {{-- Email field --}}
-        <div class="input-group mb-3">
-            <input type="email" name="email" class="form-control @error('email') is-invalid @enderror"
-                   value="{{ old('email') }}" placeholder="{{ __('adminlte::adminlte.email') }}" autofocus>
-
-            <div class="input-group-append">
-                <div class="input-group-text">
-                    <span class="fas fa-envelope {{ config('adminlte.classes_auth_icon', '') }}"></span>
+        <div class="input-group mb-4">
+            <div class="input-group-prepend">
+                <div class="input-group-text" style="border-radius: 12px 0 0 12px; border: 2px solid #e9ecef; border-right: none;">
+                    <span class="fas fa-envelope" style="color: #667eea;"></span>
                 </div>
             </div>
-
-            @error('email')
-                <span class="invalid-feedback" role="alert">
-                    <strong>{{ $message }}</strong>
-                </span>
-            @enderror
+            <input type="email" name="email" class="form-control @error('email') is-invalid @enderror"
+                   value="{{ old('email') }}" placeholder="{{ __('adminlte::adminlte.email') }}" autofocus
+                   style="border-radius: 0 12px 12px 0; border-left: none;">
         </div>
+        @error('email')
+            <div class="invalid-feedback d-block mb-3">
+                <i class="fas fa-exclamation-circle me-2"></i>
+                <strong>{{ $message }}</strong>
+            </div>
+        @enderror
 
         {{-- Password field --}}
-        <div class="input-group mb-3">
-            <input type="password" name="password" class="form-control @error('password') is-invalid @enderror"
-                   placeholder="{{ __('adminlte::adminlte.password') }}">
-
-            <div class="input-group-append">
-                <div class="input-group-text">
-                    <span class="fas fa-lock {{ config('adminlte.classes_auth_icon', '') }}"></span>
+        <div class="input-group mb-4">
+            <div class="input-group-prepend">
+                <div class="input-group-text" style="border-radius: 12px 0 0 12px; border: 2px solid #e9ecef; border-right: none;">
+                    <span class="fas fa-lock" style="color: #667eea;"></span>
                 </div>
             </div>
-
-            @error('password')
-                <span class="invalid-feedback" role="alert">
-                    <strong>{{ $message }}</strong>
-                </span>
-            @enderror
+            <input type="password" name="password" class="form-control @error('password') is-invalid @enderror"
+                   placeholder="{{ __('adminlte::adminlte.password') }}"
+                   style="border-radius: 0 12px 12px 0; border-left: none;">
         </div>
+        @error('password')
+            <div class="invalid-feedback d-block mb-3">
+                <i class="fas fa-exclamation-circle me-2"></i>
+                <strong>{{ $message }}</strong>
+            </div>
+        @enderror
 
         {{-- Login field --}}
-        <div class="row">
+        <div class="row mb-4">
             <div class="col-7">
                 <div class="icheck-primary" title="{{ __('adminlte::adminlte.remember_me_hint') }}">
                     <input type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
 
-                    <label for="remember">
+                    <label for="remember" style="color: #6c757d; font-size: 0.9rem;">
                         {{ __('adminlte::adminlte.remember_me') }}
                     </label>
                 </div>
             </div>
 
             <div class="col-5">
-                <button type=submit class="btn btn-block {{ config('adminlte.classes_auth_btn', 'btn-flat btn-primary') }}">
-                    <span class="fas fa-sign-in-alt"></span>
+                <button type=submit class="btn btn-primary btn-block" id="loginBtn">
+                    <span class="fas fa-sign-in-alt me-2"></span>
                     {{ __('adminlte::adminlte.sign_in') }}
                 </button>
             </div>
@@ -97,21 +107,53 @@
 @stop
 
 @section('auth_footer')
-    {{-- Password reset link --}}
-    @if($password_reset_url)
-        <p class="my-0">
-            <a href="{{ $password_reset_url }}">
-                {{ __('adminlte::adminlte.i_forgot_my_password') }}
-            </a>
-        </p>
-    @endif
+    <div class="text-center">
+        {{-- Password reset link --}}
+        @if($password_reset_url)
+            <p class="mb-2">
+                <a href="{{ $password_reset_url }}" style="color: #667eea; text-decoration: none; font-size: 0.9rem;">
+                    <i class="fas fa-key me-1"></i>
+                    {{ __('adminlte::adminlte.i_forgot_my_password') }}
+                </a>
+            </p>
+        @endif
 
-    {{-- Register link --}}
-    @if($register_url)
-        <p class="my-0">
-            <a href="{{ $register_url }}">
+        {{-- Register link --}}
+        @if($register_url)
+            <p class="mb-2" style="color: #6c757d; font-size: 0.9rem;">
+                Don't have an account?
+            </p>
+            <a href="{{ $register_url }}" class="btn btn-outline-primary btn-sm">
+                <span class="fas fa-user-plus me-2"></span>
                 {{ __('adminlte::adminlte.register_a_new_membership') }}
             </a>
-        </p>
-    @endif
+        @endif
+    </div>
+@stop
+
+@section('adminlte_js')
+    <script>
+        // Form validation and enhancement
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('loginForm');
+            const submitBtn = document.getElementById('loginBtn');
+            
+            form.addEventListener('submit', function() {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="fas fa-spinner fa-spin me-2"></span>Signing In...';
+            });
+            
+            // Add focus effects to inputs
+            const inputs = form.querySelectorAll('.form-control');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.style.transform = 'translateY(-2px)';
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.parentElement.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
 @stop

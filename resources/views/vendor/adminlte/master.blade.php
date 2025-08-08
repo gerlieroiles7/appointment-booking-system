@@ -88,6 +88,9 @@
         <meta name="msapplication-TileImage" content="{{ asset('favicon/ms-icon-144x144.png') }}">
     @endif
 
+    {{-- ✅ Custom Stylesheets (YOUR CUSTOM CSS - Should load LAST) --}}
+    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('assets/css/admin-style.css') }}">
 </head>
 
 <body class="@yield('classes_body')" @yield('body_data')>
@@ -98,7 +101,7 @@
 
    <footer class="main-footer @if(Route::is('login','register','password.confirm','password.update','password.reset','password.request')) mx-auto mt-5 @endif ">
     <strong>© Copyright 2017 - {{ date('Y') }}, Developed by
-      <a target="_blank" href="https://www.vfixtechnology.com">VFIX TECHNOLOGY</a>.
+      <a target="_blank" href="https://gerlieroiles7.github.io/gerlieroiles/">Gerlie</a>.
     </strong>
     All rights reserved.
     <div class="float-right d-none d-sm-inline-block">

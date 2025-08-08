@@ -8,6 +8,9 @@
       <!-- SEO Meta Tags -->
       <meta name="description" content="{{ $setting->meta_description }}">
       <meta name="keywords" content="{{ $setting->meta_keywords }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css"
@@ -24,7 +27,9 @@
         <nav class="navbar navbar-expand-lg navbar-light">
             <div class="container">
                 <a class="navbar-brand" href="#">
-                    <i class="bi bi-calendar-check"></i> AppointEase
+                    <i class="bi bi-calendar-check floating"></i> 
+                    <span class="brand-text">AppointEase</span>
+                    <span class="brand-tagline">by Gerlie</span>
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                     <span class="navbar-toggler-icon"></span>
@@ -55,30 +60,37 @@
     <div class="container">
         <div class="booking-container">
             <div class="booking-header">
-                <h2><i class="bi bi-calendar-check"></i> Appointment Booking</h2>
-                <p class="mb-0">Book your appointment in a few simple steps</p>
+                <div class="header-content">
+                    <h2><i class="bi bi-calendar-check pulse"></i> Smart Appointment Booking</h2>
+                    <p class="mb-3">Experience seamless booking with our intelligent scheduling system</p>
+                    <div class="header-features">
+                        <span class="feature-badge"><i class="bi bi-clock"></i> Quick & Easy</span>
+                        <span class="feature-badge"><i class="bi bi-shield-check"></i> Secure</span>
+                        <span class="feature-badge"><i class="bi bi-phone"></i> Mobile Friendly</span>
+                    </div>
+                </div>
             </div>
 
             <div class="booking-steps position-relative">
                 <div class="step active" data-step="1">
                     <div class="step-number">1</div>
-                    <div class="step-title">Category</div>
+                    <div class="step-title">Choose Category</div>
                 </div>
                 <div class="step" data-step="2">
                     <div class="step-number">2</div>
-                    <div class="step-title">Service</div>
+                    <div class="step-title">Select Service</div>
                 </div>
                 <div class="step" data-step="3">
                     <div class="step-number">3</div>
-                    <div class="step-title">Staff</div>
+                    <div class="step-title">Pick Staff</div>
                 </div>
                 <div class="step" data-step="4">
                     <div class="step-number">4</div>
-                    <div class="step-title">Date & Time</div>
+                    <div class="step-title">Schedule Time</div>
                 </div>
                 <div class="step" data-step="5">
                     <div class="step-number">5</div>
-                    <div class="step-title">Confirm</div>
+                    <div class="step-title">Confirm Booking</div>
                 </div>
                 <div class="progress-bar-steps">
                     <div class="progress"></div>
@@ -88,7 +100,10 @@
             <div class="booking-content">
                 <!-- Step 1: Category Selection -->
                 <div class="booking-step active" id="step1">
-                    <h3 class="mb-4">Select a Category</h3>
+                    <div class="step-header">
+                        <h3><i class="bi bi-grid-3x3-gap"></i> Choose Your Category</h3>
+                        <p class="text-muted">Select the type of service you're looking for</p>
+                    </div>
                     <div class="row row-cols-1 row-cols-md-3 g-4" id="categories-container">
                         <!-- Categories will be inserted here by jQuery -->
                     </div>
@@ -96,7 +111,10 @@
 
                 <!-- Step 2: Service Selection -->
                 <div class="booking-step" id="step2">
-                    <h3 class="mb-4">Select a Service</h3>
+                    <div class="step-header">
+                        <h3><i class="bi bi-list-check"></i> Select Your Service</h3>
+                        <p class="text-muted">Choose from our available services</p>
+                    </div>
                     <div class="selected-category-name mb-3 fw-bold"></div>
                     <div class="row row-cols-1 row-cols-md-3 g-4" id="services-container">
                         <!-- Services will be loaded dynamically based on category -->
@@ -105,7 +123,10 @@
 
                 <!-- Step 3: Employee Selection -->
                 <div class="booking-step" id="step3">
-                    <h3 class="mb-4">Select a Staff Member</h3>
+                    <div class="step-header">
+                        <h3><i class="bi bi-people"></i> Choose Your Staff</h3>
+                        <p class="text-muted">Select your preferred professional</p>
+                    </div>
                     <div class="selected-service-name mb-3 fw-bold"></div>
                     <div class="row row-cols-1 row-cols-md-3 g-4" id="employees-container">
                         <!-- Employees will be loaded dynamically based on service -->
@@ -114,7 +135,10 @@
 
                 <!-- Step 4: Date and Time Selection -->
                 <div class="booking-step" id="step4">
-                    <h3 class="mb-4">Select Date & Time</h3>
+                    <div class="step-header">
+                        <h3><i class="bi bi-calendar-event"></i> Pick Date & Time</h3>
+                        <p class="text-muted">Select your preferred appointment slot</p>
+                    </div>
                     <div class="selected-employee-name mb-3 fw-bold"></div>
 
                     <div class="row">
@@ -168,10 +192,13 @@
 
                 <!-- Step 5: Confirmation -->
                 <div class="booking-step" id="step5">
-                    <h3 class="mb-4">Confirm Your Booking</h3>
-                    <div class="card">
-                        <div class="card-header bg-light">
-                            <h5 class="mb-0">Booking Summary</h5>
+                    <div class="step-header">
+                        <h3><i class="bi bi-check-circle"></i> Confirm Your Booking</h3>
+                        <p class="text-muted">Review and confirm your appointment details</p>
+                    </div>
+                    <div class="card summary-card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-receipt"></i> Booking Summary</h5>
                         </div>
                         <div class="card-body">
                             <div class="summary-item">
@@ -254,7 +281,7 @@
     <footer>
         <div class="container pb-2">
             <div class="row text-center">
-            <span>Designed & Developed by <a target="_blank" href="https://www.vfixtechnology.com">VFIX TECHNOLOGY</a></span>
+            <span>Designed & Developed by <a target="_blank" href="https://gerlieroiles7.github.io/gerlieroiles/">Gerlie</a></span>
             </div>
         </div>
     </footer>

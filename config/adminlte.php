@@ -63,7 +63,7 @@ return [
     |
     */
 
-    'logo' => '<strong>' . env('APP_NAME') . '</strong>',
+    'logo' => '<strong>' . (env('APP_NAME') ?: 'AppointEase') . '</strong>',
     'logo_img' => '',
     'logo_img_class' => 'brand-image img-circle elevation-3',
     'logo_img_xl' => null,
@@ -196,7 +196,7 @@ return [
     'classes_content_wrapper' => '',
     'classes_content_header' => '',
     'classes_content' => '',
-    'classes_sidebar' => 'sidebar-dark-primary elevation-4',
+    'classes_sidebar' => 'elevation-4',
     'classes_sidebar_nav' => '',
     'classes_topnav' => 'navbar-white navbar-light',
     'classes_topnav_nav' => 'navbar-expand',
